@@ -74,6 +74,14 @@ static int z_erofs_fill_inode_lazy(struct inode *inode)
 		err = -EOPNOTSUPP;
 		goto unmap_done;
 	}
+	if (erofs_sb_has_compr_cfgs(EROFS_SB(sb)) &&
+	    !(EROFS_SB(sb)->available_compr_algs &
+	      (1 << vi->z_algorithmtype[0]))) {
+		erofs_err(sb, "compression format %u for nid %llu isn't declared in the superblock",
+			  vi->z_algorithmtype[0], vi->nid);
+		err = -EFSCORRUPTED;
+		goto unmap_done;
+	}
 
 	vi->z_logical_clusterbits = LOG_BLOCK_SIZE + (h->h_clusterbits & 7);
 	if (!erofs_sb_has_big_pcluster(EROFS_SB(sb)) &&
@@ -577,6 +585,8 @@ int z_erofs_map_blocks_iter(struct inode *inode,
 	map->m_llen = end - map->m_la;
 	map->m_pa = blknr_to_addr(m.pblk);
 	map->m_flags |= EROFS_MAP_MAPPED;
+	/* only the primary head type exists in this on-disk format revision */
+	map->m_algorithmformat = vi->z_algorithmtype[0];
 
 	err = z_erofs_get_extent_compressedlen(&m, initial_lcn);
 	if (err)
