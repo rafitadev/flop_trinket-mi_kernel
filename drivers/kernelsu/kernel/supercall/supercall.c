@@ -134,6 +134,9 @@ static int ksu_handle_susfs_cmd(unsigned int cmd, void __user **arg)
 	case CMD_SUSFS_ADD_SUS_PATH_LOOP:
 		susfs_add_sus_path_loop(arg);
 		break;
+	case CMD_SUSFS_SET_SUS_PATH_UID_FILTER:
+		susfs_set_sus_path_uid_filter(arg);
+		break;
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 	case CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS:
@@ -179,11 +182,11 @@ static int ksu_handle_susfs_cmd(unsigned int cmd, void __user **arg)
 		susfs_add_sus_map(arg);
 		break;
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_MAP
-#ifdef CONFIG_KSU_SUSFS_SUS_MEMFD
-	case CMD_SUSFS_ADD_SUS_MEMFD:
-		susfs_add_sus_memfd(arg);
+#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+	case CMD_SUSFS_SET_PRIORITY_UID_FILTER:
+		susfs_set_priority_uid_filter(arg);
 		break;
-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MEMFD
+#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
 	case CMD_SUSFS_ENABLE_AVC_LOG_SPOOFING:
 		susfs_set_avc_log_spoofing(arg);
 		break;
