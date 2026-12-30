@@ -87,4 +87,8 @@ int z_erofs_decompress(struct z_erofs_decompress_req *rq,
 int z_erofs_lzma_decompress(struct z_erofs_decompress_req *rq,
 			    struct list_head *pagepool);
 
+/* decompressor_zstd.c */
+int z_erofs_zstd_decompress(struct z_erofs_decompress_req *rq,
+			    struct list_head *pagepool);
+
 #endif

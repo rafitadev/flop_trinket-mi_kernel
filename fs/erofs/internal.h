@@ -462,6 +462,23 @@ static inline int z_erofs_load_lzma_config(struct super_block *sb,
 	return 0;
 }
 #endif
+#ifdef CONFIG_EROFS_FS_ZIP_ZSTD
+int z_erofs_zstd_init(void);
+void z_erofs_zstd_exit(void);
+int z_erofs_load_zstd_config(struct super_block *sb,
+			     struct erofs_super_block *dsb, void *data, int size);
+#else
+static inline int z_erofs_zstd_init(void) { return 0; }
+static inline void z_erofs_zstd_exit(void) {}
+static inline int z_erofs_load_zstd_config(struct super_block *sb,
+			     struct erofs_super_block *dsb, void *data, int size) {
+	if (data) {
+		erofs_err(sb, "zstd algorithm isn't enabled");
+		return -EINVAL;
+	}
+	return 0;
+}
+#endif
 #else
 static inline void erofs_shrinker_register(struct super_block *sb) {}
 static inline void erofs_shrinker_unregister(struct super_block *sb) {}
